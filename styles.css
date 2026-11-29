@@ -203,6 +203,36 @@ body::before {
     gap: 24px;
 }
 
+.games-grid {
+    row-gap: 36px;
+}
+
+.games-grid .project-entry {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+}
+
+.game-banner {
+    width: min(100%, 300px);
+    justify-self: center;
+    align-self: start;
+}
+
+.game-banner--static,
+.game-banner--static .project-status-featured {
+    cursor: default;
+}
+
+.game-banner--static .project-status-featured:hover,
+.game-banner--static .project-status-featured:focus,
+.game-banner--static .project-status-featured:active {
+    background: transparent;
+    color: var(--accent-mint);
+    transform: none;
+    box-shadow: none;
+}
+
 /* Project cards */
 .project-card {
     position: relative;
@@ -708,6 +738,17 @@ body::before {
         grid-template-columns: 1fr;
     }
 
+    .games-grid .project-entry {
+        display: flex;
+        flex-direction: column;
+        grid-row: auto;
+        gap: 36px;
+    }
+
+    .game-banner {
+        align-self: center;
+    }
+
     .project-card {
         padding: 24px;
     }
@@ -771,6 +812,14 @@ body::before {
         background: var(--accent-mint) !important;
         color: var(--accent-green) !important;
         transform: translateY(0) !important;
+    }
+
+    .game-banner--static .project-status-featured:hover,
+    .game-banner--static .project-status-featured:active {
+        background: transparent !important;
+        color: var(--accent-mint) !important;
+        transform: none !important;
+        box-shadow: none !important;
     }
 }
 
